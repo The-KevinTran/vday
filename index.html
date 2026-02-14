@@ -17,7 +17,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #fce4ec, #f8bbd0, #f48fb1);
+      background: #000;
       font-family: 'Georgia', serif;
       overflow: hidden;
       position: relative;
@@ -65,9 +65,9 @@
 
     .question {
       font-size: 2.8rem;
-      color: #880e4f;
+      color: #fff;
       margin-bottom: 50px;
-      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      text-shadow: 0 0 20px rgba(255, 80, 120, 0.6);
       animation: fadeInDown 1s ease-out;
       line-height: 1.3;
     }
@@ -133,7 +133,7 @@
     .click-counter {
       margin-top: 30px;
       font-size: 1rem;
-      color: #ad1457;
+      color: rgba(255, 255, 255, 0.6);
       opacity: 0.7;
     }
 
@@ -153,9 +153,9 @@
 
     .love-message h1 {
       font-size: 4rem;
-      color: #880e4f;
+      color: #fff;
       margin-bottom: 20px;
-      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.15);
+      text-shadow: 0 0 30px rgba(255, 80, 120, 0.8);
     }
 
     .love-message .big-heart {
@@ -165,7 +165,7 @@
 
     .love-message p {
       font-size: 1.4rem;
-      color: #ad1457;
+      color: rgba(255, 255, 255, 0.85);
       margin-top: 20px;
       opacity: 0.9;
     }
@@ -231,6 +231,19 @@
       }
     }
 
+    /* Scattered photos */
+    .scattered-photo {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      border: 3px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      object-fit: cover;
+      opacity: 0.45;
+      transition: opacity 0.3s;
+    }
+
     @media (max-width: 600px) {
       .question {
         font-size: 1.8rem;
@@ -283,6 +296,32 @@
     const progress = document.getElementById('progress');
     const questionSection = document.getElementById('questionSection');
     const loveMessage = document.getElementById('loveMessage');
+
+    // Scatter photos randomly around the page
+    const photos = ['download.jpg', 'download (1).jpg', 'download (2).jpg', 'images.jpg'];
+    function scatterPhotos() {
+      const positions = [];
+      photos.forEach((src, i) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.className = 'scattered-photo';
+        const size = 120 + Math.random() * 80;
+        img.style.width = size + 'px';
+        img.style.height = size + 'px';
+        // Place in different quadrants to avoid overlap with center content
+        const quadrant = i % 4;
+        let x, y;
+        if (quadrant === 0) { x = 3 + Math.random() * 20; y = 5 + Math.random() * 30; }
+        else if (quadrant === 1) { x = 75 + Math.random() * 20; y = 5 + Math.random() * 30; }
+        else if (quadrant === 2) { x = 3 + Math.random() * 20; y = 60 + Math.random() * 30; }
+        else { x = 75 + Math.random() * 20; y = 60 + Math.random() * 30; }
+        img.style.left = x + '%';
+        img.style.top = y + '%';
+        img.style.transform = `rotate(${-15 + Math.random() * 30}deg)`;
+        document.body.appendChild(img);
+      });
+    }
+    scatterPhotos();
 
     // Create floating background hearts
     function createFloatingHearts() {
